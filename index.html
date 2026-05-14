@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শিক্ষার আলো — SC/ST সম্পূর্ণ রোডম্যাপ</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --fire: #FF4500;
+  --amber: #FFB300;
+  --gold: #FFD700;
+  --ember: #FF6B35;
+  --deep: #0A0A0F;
+  --surface: #12121A;
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+  --text: #F5F0E8;
+  --muted: #8A8090;
+  --green: #00E676;
+  --cyan: #00BCD4;
+  --glow-fire: 0 0 40px rgba(255,69,0,0.3);
+  --glow-gold: 0 0 30px rgba(255,179,0,0.2);
+}
+
+/* LIGHT MODE */
+body.light {
+  --fire:#D63800;--amber:#C17A00;--gold:#9A6200;--ember:#D45520;
+  --deep:#F5F0E8;--surface:#EDE8DE;
+  --glass:rgba(0,0,0,0.04);--glass-border:rgba(0,0,0,0.1);
+  --text:#1A1410;--muted:#6B6070;
+  --green:#007A3D;--cyan:#005F7A;
+}
+body.light #canvas{opacity:0.18;}
+body.light nav.main-nav{background:rgba(245,240,232,0.96);border-color:rgba(0,0,0,0.1);}
+body.light .adv-card,body.light .comp-card,body.light .sch-card,
+body.light .career-card,body.light .inspirer,body.light .quote-hero,
+body.light .budget-row,body.light .hero-stats,body.light .stat{background:rgba(255,255,255,0.75);}
+body.light footer{background:rgba(237,232,222,0.96);}
+body.light #modalBox{background:#fff!important;}
+body.light .hero h1 .line1{background:linear-gradient(135deg,#1A1410,#9A6200,#C17A00);-webkit-background-clip:text;background-clip:text;}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Hind Siliguri',sans-serif;
+  background:var(--deep);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  cursor:default;
+  transition:background 0.35s ease,color 0.25s ease;
+}
+
+/* CANVAS BACKGROUND */
+#canvas{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  z-index:0;
+  pointer-events:none;
+}
+
+/* NOISE TEXTURE OVERLAY */
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:1;
+  opacity:0.4;
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  z-index:10;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:40px 20px;
+}
+
+.hero-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(255,69,0,0.12);
+  border:1px solid rgba(255,69,0,0.3);
+  border-radius:100px;
+  padding:6px 18px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+  color:var(--ember);
+  text-transform:uppercase;
+  margin-bottom:32px;
+  opacity:0;
+  animation:riseUp 0.8s ease 0.2s forwards;
+}
+
+.hero-eyebrow::before{content:'◆';font-size:8px;}
+.hero-eyebrow::after{content:'◆';font-size:8px;}
+
+.hero h1{
+  font-family:'Tiro Bangla',serif;
+  font-size:clamp(42px,10vw,96px);
+  font-weight:400;
+  line-height:1.05;
+  letter-spacing:-1px;
+  margin-bottom:8px;
+  opacity:0;
+  animation:riseUp 1s ease 0.4s forwards;
+}
+
+.hero h1 .line1{
+  display:block;
+  background:linear-gradient(135deg,#fff 0%,var(--gold) 50%,var(--amber) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero h1 .line2{
+  display:block;
+  background:linear-gradient(135deg,var(--fire) 0%,var(--ember) 50%,var(--amber) 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.hero-sub{
+  font-size:clamp(14px,2.5vw,18px);
+  color:var(--muted);
+  max-width:560px;
+  line-height:1.8;
+  margin-bottom:48px;
+  opacity:0;
+  animation:riseUp 1s ease 0.6s forwards;
+}
+
+.hero-sub strong{color:var(--amber);}
+
+.hero-stats{
+  display:flex;
+  gap:2px;
+  margin-bottom:52px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:20px;
+  overflow:hidden;
+  backdrop-filter:blur(20px);
+  opacity:0;
+  animation:riseUp 1s ease 0.8s forwards;
+}
+
+.stat{
+  padding:20px 28px;
+  text-align:center;
+  border-right:1px solid var(--glass-border);
+  flex:1;
+}
+
+.stat:last-child{border-right:none;}
+
+.stat-num{
+  font-size:clamp(24px,4vw,36px);
+  font-weight:700;
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  line-height:1;
+  margin-bottom:4px;
+}
+
+.stat-label{
+  font-size:11px;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.scroll-cta{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  opacity:0;
+  animation:riseUp 1s ease 1s forwards;
+  cursor:pointer;
+}
+
+.scroll-cta .arrow{
+  width:40px;height:40px;
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+  animation:bounce 2s ease infinite;
+}
+
+/* NAV */
+nav.main-nav{
+  position:sticky;
+  top:0;z-index:100;
+  background:rgba(10,10,15,0.85);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--glass-border);
+  display:flex;
+  align-items:center;
+  gap:0;
+  overflow-x:auto;
+  scrollbar-width:none;
+  padding:0 16px;
+}
+
+nav.main-nav::-webkit-scrollbar{display:none;}
+
+.nav-btn{
+  flex-shrink:0;
+  background:transparent;
+  border:none;
+  color:var(--muted);
+  padding:16px 18px;
+  cursor:pointer;
+  font-family:'Hind Siliguri',sans-serif;
+  font-size:13px;
+  font-weight:500;
+  white-space:nowrap;
+  position:relative;
+  transition:color 0.25s ease;
+}
+
+.nav-btn::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:50%;right:50%;
+  height:2px;
+  background:linear-gradient(90deg,var(--fire),var(--amber));
+  border-radius:2px 2px 0 0;
+  transition:all 0.3s ease;
+}
+
+.nav-btn.active{color:var(--text);}
+.nav-btn.active::after{left:16px;right:16px;}
+.nav-btn:hover{color:var(--text);}
+
+/* MAIN CONTENT */
+main{
+  position:relative;
+  z-index:10;
+}
+
+.section{
+  display:none;
+  max-width:960px;
+  margin:0 auto;
+  padding:60px 20px 80px;
+  animation:sectionIn 0.5s ease forwards;
+}
+
+.section.active{display:block;}
+
+@keyframes sectionIn{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* SECTION HEADER */
+.sec-head{
+  margin-bottom:48px;
+}
+
+.sec-tag{
+  display:inline-block;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--fire);
+  margin-bottom:12px;
+  position:relative;
+  padding-left:20px;
+}
+
+.sec-tag::before{
+  content:'';
+  position:absolute;
+  left:0;top:50%;
+  width:12px;height:2px;
+  background:var(--fire);
+  transform:translateY(-50%);
+}
+
+.sec-title{
+  font-family:'Tiro Bangla',serif;
+  font-size:clamp(28px,5vw,48px);
+  font-weight:400;
+  line-height:1.15;
+  color:var(--text);
+  margin-bottom:12px;
+}
+
+.sec-title span{
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+
+.sec-desc{
+  font-size:15px;
+  color:var(--muted);
+  line-height:1.8;
+  max-width:600px;
+}
+
+/* ADVANCED TIMELINE */
+.adv-timeline{
+  position:relative;
+}
+
+.adv-timeline::before{
+  content:'';
+  position:absolute;
+  left:28px;top:0;bottom:0;
+  width:1px;
+  background:linear-gradient(to bottom,
+    transparent,
+    var(--fire) 10%,
+    var(--amber) 50%,
+    var(--cyan) 90%,
+    transparent
+  );
+}
+
+.adv-item{
+  display:flex;
+  gap:28px;
+  margin-bottom:24px;
+  position:relative;
+  opacity:0;
+  transform:translateX(-20px);
+  transition:all 0.5s ease;
+}
+
+.adv-item.visible{
+  opacity:1;
+  transform:translateX(0);
+}
+
+.adv-dot-wrap{
+  flex-shrink:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-top:4px;
+}
+
+.adv-dot{
+  width:56px;height:56px;
+  border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;
+  position:relative;
+  flex-shrink:0;
+  border:1px solid var(--glass-border);
+  background:var(--glass);
+  backdrop-filter:blur(10px);
+  transition:all 0.3s ease;
+}
+
+.adv-dot.fire-dot{
+  background:rgba(255,69,0,0.1);
+  border-color:rgba(255,69,0,0.3);
+  box-shadow:0 0 20px rgba(255,69,0,0.1);
+}
+
+.adv-dot.amber-dot{
+  background:rgba(255,179,0,0.1);
+  border-color:rgba(255,179,0,0.3);
+}
+
+.adv-dot.cyan-dot{
+  background:rgba(0,188,212,0.1);
+  border-color:rgba(0,188,212,0.3);
+}
+
+.adv-dot.green-dot{
+  background:rgba(0,230,118,0.1);
+  border-color:rgba(0,230,118,0.3);
+}
+
+.adv-card{
+  flex:1;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:20px;
+  padding:24px 26px;
+  backdrop-filter:blur(16px);
+  transition:all 0.35s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.adv-card::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);
+}
+
+.adv-card:hover{
+  border-color:rgba(255,179,0,0.3);
+  transform:translateY(-3px);
+  box-shadow:0 20px 60px rgba(0,0,0,0.4),var(--glow-gold);
+}
+
+.adv-card:hover .adv-dot{transform:scale(1.05);}
+
+.card-step{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--fire);
+  margin-bottom:8px;
+}
+
+.card-title{
+  font-size:clamp(17px,3vw,22px);
+  font-weight:700;
+  color:var(--text);
+  margin-bottom:10px;
+  line-height:1.3;
+}
+
+.card-body{
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.9;
+  margin-bottom:14px;
+}
+
+.card-highlight{
+  background:linear-gradient(135deg,rgba(255,69,0,0.08),rgba(255,179,0,0.05));
+  border:1px solid rgba(255,179,0,0.15);
+  border-radius:10px;
+  padding:12px 16px;
+  font-size:13px;
+  color:var(--amber);
+  line-height:1.7;
+}
+
+.card-highlight::before{content:'💡 ';}
+
+.tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px;}
+
+.tag{
+  font-size:11px;
+  font-weight:600;
+  padding:4px 12px;
+  border-radius:100px;
+  letter-spacing:0.5px;
+}
+
+.tag-r{background:rgba(255,69,0,0.12);color:#FF6B6B;border:1px solid rgba(255,69,0,0.25);}
+.tag-g{background:rgba(0,230,118,0.1);color:var(--green);border:1px solid rgba(0,230,118,0.2);}
+.tag-b{background:rgba(0,188,212,0.1);color:var(--cyan);border:1px solid rgba(0,188,212,0.2);}
+.tag-y{background:rgba(255,179,0,0.1);color:var(--amber);border:1px solid rgba(255,179,0,0.2);}
+
+/* JOURNEY BAR */
+.journey{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:4px;
+  margin-bottom:48px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:16px;
+  padding:4px;
+  overflow:hidden;
+}
+
+.journey-step{
+  text-align:center;
+  padding:12px 6px;
+  border-radius:12px;
+  font-size:11px;
+  color:var(--muted);
+  transition:all 0.3s ease;
+  cursor:pointer;
+}
+
+.journey-step .j-icon{font-size:20px;display:block;margin-bottom:4px;}
+.journey-step .j-label{display:block;font-weight:600;margin-bottom:2px;font-size:10px;}
+.journey-step .j-age{display:block;font-size:9px;opacity:0.6;}
+
+.journey-step.highlight{
+  background:linear-gradient(135deg,rgba(255,69,0,0.15),rgba(255,179,0,0.1));
+  color:var(--amber);
+}
+
+/* BUDGET */
+.budget-grid{
+  display:grid;
+  gap:12px;
+  margin-bottom:32px;
+}
+
+.budget-row{
+  display:grid;
+  grid-template-columns:1.8fr 1fr 1.2fr 1.3fr;
+  gap:12px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:14px;
+  padding:18px 20px;
+  align-items:center;
+  transition:all 0.3s ease;
+  backdrop-filter:blur(10px);
+}
+
+.budget-row:hover{
+  border-color:rgba(255,179,0,0.2);
+  background:rgba(255,255,255,0.04);
+}
+
+.budget-row.header{
+  background:rgba(255,69,0,0.08);
+  border-color:rgba(255,69,0,0.2);
+  font-size:11px;
+  font-weight:700;
+  color:var(--fire);
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.budget-stage{font-weight:600;font-size:14px;color:var(--text);}
+.budget-stage small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:2px;}
+.budget-cost{font-size:13px;color:var(--muted);}
+.budget-scholarship{font-size:12px;color:var(--cyan);line-height:1.5;}
+.budget-actual{font-size:15px;font-weight:700;color:var(--green);}
+
+.budget-total{
+  background:linear-gradient(135deg,rgba(255,215,0,0.08),rgba(255,69,0,0.05));
+  border:1px solid rgba(255,215,0,0.2);
+  border-radius:16px;
+  padding:24px;
+  text-align:center;
+}
+
+.budget-total .big{
+  font-size:clamp(28px,5vw,48px);
+  font-weight:700;
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  line-height:1;
+  margin-bottom:8px;
+}
+
+.budget-total p{font-size:14px;color:var(--muted);line-height:1.7;}
+
+/* SCHOLARSHIP CARDS */
+.sch-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:16px;
+}
+
+.sch-card{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:20px;
+  padding:24px;
+  backdrop-filter:blur(16px);
+  transition:all 0.35s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.sch-card::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:3px;
+  border-radius:0 0 20px 20px;
+  opacity:0;
+  transition:opacity 0.3s ease;
+}
+
+.sch-card.central::after{background:linear-gradient(90deg,var(--fire),var(--amber));}
+.sch-card.state::after{background:linear-gradient(90deg,var(--cyan),var(--green));}
+.sch-card.apply::after{background:linear-gradient(90deg,var(--amber),var(--gold));}
+
+.sch-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,0.4);}
+.sch-card:hover::after{opacity:1;}
+
+.sch-icon{font-size:36px;margin-bottom:14px;}
+.sch-title{font-size:16px;font-weight:700;margin-bottom:12px;color:var(--text);}
+
+.sch-card.central .sch-title{color:#FF6B6B;}
+.sch-card.state .sch-title{color:var(--cyan);}
+.sch-card.apply .sch-title{color:var(--amber);}
+
+.sch-list{list-style:none;padding:0;}
+.sch-list li{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.8;
+  padding-left:16px;
+  position:relative;
+}
+.sch-list li::before{
+  content:'›';
+  position:absolute;left:0;
+  color:var(--amber);
+  font-weight:700;
+}
+
+/* CAREER PATHS */
+.career-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:14px;
+}
+
+.career-card{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:18px;
+  padding:22px 20px;
+  backdrop-filter:blur(16px);
+  transition:all 0.35s ease;
+  cursor:default;
+  position:relative;
+  overflow:hidden;
+}
+
+.career-card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 0% 0%,rgba(255,69,0,0.05),transparent 70%);
+  opacity:0;
+  transition:opacity 0.3s ease;
+}
+
+.career-card:hover{
+  transform:translateY(-5px) scale(1.01);
+  border-color:rgba(255,179,0,0.3);
+  box-shadow:0 20px 50px rgba(0,0,0,0.5),var(--glow-gold);
+}
+
+.career-card:hover::before{opacity:1;}
+
+.career-emoji{font-size:38px;display:block;margin-bottom:14px;}
+.career-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;}
+.career-desc{font-size:12px;color:var(--muted);line-height:1.7;}
+.career-tag{
+  display:inline-block;
+  margin-top:12px;
+  font-size:10px;
+  font-weight:700;
+  padding:3px 10px;
+  border-radius:100px;
+  background:rgba(255,179,0,0.1);
+  color:var(--amber);
+  border:1px solid rgba(255,179,0,0.2);
+  letter-spacing:0.5px;
+}
+
+/* MOTIVATION */
+.quote-hero{
+  text-align:center;
+  padding:60px 24px;
+  background:linear-gradient(135deg,rgba(255,69,0,0.06),rgba(255,179,0,0.04),rgba(0,188,212,0.04));
+  border:1px solid var(--glass-border);
+  border-radius:24px;
+  backdrop-filter:blur(20px);
+  margin-bottom:32px;
+  position:relative;
+  overflow:hidden;
+}
+
+.quote-hero::before{
+  content:'"';
+  position:absolute;
+  top:-20px;left:20px;
+  font-size:200px;
+  font-family:'Tiro Bangla',serif;
+  color:rgba(255,179,0,0.05);
+  line-height:1;
+  pointer-events:none;
+}
+
+.quote-text{
+  font-family:'Tiro Bangla',serif;
+  font-size:clamp(18px,3.5vw,28px);
+  color:var(--text);
+  line-height:1.6;
+  font-style:italic;
+  margin-bottom:16px;
+  position:relative;
+}
+
+.quote-author{
+  font-size:13px;
+  color:var(--amber);
+  font-weight:600;
+  letter-spacing:1px;
+}
+
+.inspirers{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  gap:16px;
+  margin-bottom:32px;
+}
+
+.inspirer{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:18px;
+  padding:24px;
+  backdrop-filter:blur(10px);
+  transition:all 0.3s ease;
+}
+
+.inspirer:hover{
+  border-color:rgba(255,215,0,0.3);
+  transform:translateY(-4px);
+  box-shadow:0 16px 40px rgba(0,0,0,0.4);
+}
+
+.inspirer-icon{font-size:40px;margin-bottom:14px;display:block;}
+.inspirer-name{font-size:16px;font-weight:700;color:var(--gold);margin-bottom:8px;}
+.inspirer-desc{font-size:13px;color:var(--muted);line-height:1.8;}
+
+.final-message{
+  background:linear-gradient(135deg,rgba(255,69,0,0.08),rgba(255,179,0,0.06),rgba(0,188,212,0.04));
+  border:1px solid rgba(255,215,0,0.2);
+  border-radius:24px;
+  padding:40px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.final-message::before{
+  content:'';
+  position:absolute;
+  top:-50%;left:-50%;
+  width:200%;height:200%;
+  background:conic-gradient(from 0deg,transparent,rgba(255,179,0,0.03),transparent,rgba(255,69,0,0.03),transparent);
+  animation:spin 20s linear infinite;
+  pointer-events:none;
+}
+
+.final-message h2{
+  font-family:'Tiro Bangla',serif;
+  font-size:clamp(22px,4vw,32px);
+  color:var(--gold);
+  margin-bottom:16px;
+  position:relative;
+}
+
+.final-message p{
+  font-size:clamp(14px,2.5vw,17px);
+  color:var(--muted);
+  line-height:2;
+  max-width:600px;
+  margin:0 auto;
+  position:relative;
+}
+
+.final-message p strong{color:var(--amber);}
+
+/* COMPUTER SECTION */
+.comp-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:16px;
+  margin-bottom:32px;
+}
+
+.comp-card{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:20px;
+  padding:24px;
+  backdrop-filter:blur(16px);
+  transition:all 0.35s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.comp-card:hover{
+  border-color:rgba(0,188,212,0.3);
+  transform:translateY(-4px);
+  box-shadow:0 20px 50px rgba(0,0,0,0.4),0 0 30px rgba(0,188,212,0.08);
+}
+
+.comp-step-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;
+  border-radius:10px;
+  background:rgba(0,188,212,0.1);
+  border:1px solid rgba(0,188,212,0.2);
+  font-size:13px;font-weight:700;
+  color:var(--cyan);
+  margin-bottom:14px;
+}
+
+.comp-icon{font-size:32px;margin-bottom:12px;display:block;}
+.comp-title{font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px;}
+.comp-when{font-size:11px;color:var(--cyan);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+.comp-desc{font-size:13px;color:var(--muted);line-height:1.8;}
+.comp-price{
+  margin-top:12px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--green);
+}
+
+/* ANIMATIONS */
+@keyframes riseUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(6px);}
+}
+
+@keyframes spin{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
+}
+
+/* FOOTER */
+footer{
+  position:relative;
+  z-index:10;
+  text-align:center;
+  padding:40px 20px;
+  border-top:1px solid var(--glass-border);
+  background:rgba(10,10,15,0.8);
+  backdrop-filter:blur(20px);
+}
+
+footer p{font-size:13px;color:var(--muted);line-height:2;}
+footer a{color:var(--amber);text-decoration:none;font-weight:600;}
+
+/* MODAL */
+@keyframes modalIn {
+  from { opacity:0; transform:translateY(30px) scale(0.97); }
+  to   { opacity:1; transform:translateY(0) scale(1); }
+}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  .hero-stats{flex-direction:column;gap:0;}
+  .stat{border-right:none;border-bottom:1px solid var(--glass-border);}
+  .stat:last-child{border-bottom:none;}
+  .adv-item{gap:14px;}
+  .adv-dot{width:44px;height:44px;font-size:20px;}
+  .budget-row{
+    grid-template-columns:1fr 1fr;
+    font-size:12px;
+  }
+  .budget-row.header .budget-scholarship,.budget-row.header .budget-actual{display:none;}
+  .budget-scholarship,.budget-actual{display:none;}
+  .journey{grid-template-columns:repeat(4,1fr);}
+  .journey-step:nth-child(5),.journey-step:nth-child(6),.journey-step:nth-child(7){display:none;}
+}
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">SC · ST · OBC শিক্ষার্থী</div>
+  <h1>
+    <span class="line1">শিক্ষার আলো</span>
+    <span class="line2">তোমার পথ, তোমার স্বপ্ন</span>
+  </h1>
+  <p class="hero-sub">
+    ক্লাস ১ থেকে <strong>PhD পর্যন্ত</strong> সম্পূর্ণ রোডম্যাপ।
+    বাজেট, স্কলারশিপ, কম্পিউটার কোর্স — সব এক জায়গায়।
+  </p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">৭+</div>
+      <div class="stat-label">শিক্ষা ধাপ</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">₹০</div>
+      <div class="stat-label">আসল খরচ*</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">১৫+</div>
+      <div class="stat-label">বৃত্তি</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">PhD</div>
+      <div class="stat-label">লক্ষ্য</div>
+    </div>
+  </div>
+  <div class="scroll-cta" onclick="document.querySelector('nav.main-nav').scrollIntoView({behavior:'smooth'})">
+    নিচে দেখো
+    <div class="arrow">↓</div>
+  </div>
+</div>
+
+<!-- SEARCH OVERLAY -->
+<div id="searchOverlay" style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,0.72);backdrop-filter:blur(14px);" onclick="if(event.target===this)closeSearch()">
+  <div style="max-width:620px;margin:60px auto 0;padding:0 16px;">
+    <div id="searchBox" style="background:#13131E;border:1px solid rgba(255,179,0,0.25);border-radius:20px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.6);animation:modalIn 0.3s ease;">
+      <div style="display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.07);">
+        <span style="font-size:18px;opacity:0.45;">🔍</span>
+        <input id="searchInput" type="text" placeholder="খুঁজুন… যেমন: MBBS, বৃত্তি, NEET, কম্পিউটার, IAS"
+          style="flex:1;background:transparent;border:none;outline:none;font-family:'Hind Siliguri',sans-serif;font-size:15px;color:#F5F0E8;caret-color:#FFB300;"
+          oninput="doSearch(this.value)" onkeydown="if(event.key==='Escape')closeSearch()">
+        <button onclick="closeSearch()" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);color:#aaa;padding:4px 10px;border-radius:7px;cursor:pointer;font-size:12px;font-family:monospace;">ESC</button>
+      </div>
+      <div id="searchResults" style="max-height:380px;overflow-y:auto;padding:8px;"></div>
+      <div id="searchEmpty" style="padding:30px;text-align:center;color:#8A8090;font-size:14px;display:none;">কোনো ফলাফল পাওয়া যায়নি।</div>
+      <div id="searchHint" style="padding:12px 18px;font-size:11px;color:#555;border-top:1px solid rgba(255,255,255,0.05);text-align:center;">জনপ্রিয় খোঁজ: NEET · JEE · বৃত্তি · PhD · IAS · কম্পিউটার</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="main-nav">
+  <button class="nav-btn active" onclick="show('roadmap',this)">📚 রোডম্যাপ</button>
+  <button class="nav-btn" onclick="show('computer',this)">💻 কম্পিউটার</button>
+  <button class="nav-btn" onclick="show('budget',this)">💰 বাজেট</button>
+  <button class="nav-btn" onclick="show('scholarship',this)">🎓 বৃত্তি</button>
+  <button class="nav-btn" onclick="show('career',this)">🚀 ক্যারিয়ার</button>
+  <button class="nav-btn" onclick="show('motivation',this)">💪 অনুপ্রেরণা</button>
+  <div style="flex:1;min-width:6px;"></div>
+  <button onclick="openSearch()" style="flex-shrink:0;background:rgba(255,179,0,0.1);border:1px solid rgba(255,179,0,0.22);color:#FFB300;padding:7px 13px;border-radius:9px;cursor:pointer;font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:5px;font-family:'Hind Siliguri',sans-serif;transition:all 0.2s;">🔍 খোঁজো</button>
+  <button id="themeBtn" onclick="toggleTheme()" title="Light/Dark Toggle" style="flex-shrink:0;width:36px;height:36px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:9px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;margin-left:6px;transition:all 0.2s;">🌙</button>
+</nav>
+
+<main>
+
+<!-- ROADMAP -->
+<div id="roadmap" class="section active">
+  <div class="sec-head">
+    <div class="sec-tag">সম্পূর্ণ শিক্ষা পথ</div>
+    <div class="sec-title">ধাপে ধাপে <span>এগিয়ে যাও</span></div>
+    <div class="sec-desc">প্রতিটা ধাপ তোমার ভবিষ্যৎ গড়বে। কোনো ধাপ বাদ দিও না।</div>
+  </div>
+
+  <div class="journey">
+    <div class="journey-step highlight"><span class="j-icon">📖</span><span class="j-label">প্রাথমিক</span><span class="j-age">৫–১১</span></div>
+    <div class="journey-step"><span class="j-icon">✏️</span><span class="j-label">উচ্চ প্রাথমিক</span><span class="j-age">১১–১৪</span></div>
+    <div class="journey-step"><span class="j-icon">🏫</span><span class="j-label">মাধ্যমিক</span><span class="j-age">১৪–১৬</span></div>
+    <div class="journey-step"><span class="j-icon">🔥</span><span class="j-label">উচ্চমাধ্যমিক</span><span class="j-age">১৬–১৮</span></div>
+    <div class="journey-step"><span class="j-icon">🎓</span><span class="j-label">স্নাতক</span><span class="j-age">১৮–২২</span></div>
+    <div class="journey-step"><span class="j-icon">📜</span><span class="j-label">স্নাতকোত্তর</span><span class="j-age">২২–২৪</span></div>
+    <div class="journey-step"><span class="j-icon">🔬</span><span class="j-label">PhD</span><span class="j-age">২৪–২৯</span></div>
+  </div>
+
+  <div class="adv-timeline">
+
+    <div class="adv-item">
+      <div class="adv-dot-wrap"><div class="adv-dot fire-dot">📖</div></div>
+      <div class="adv-card">
+        <div class="card-step">ধাপ ১ · বয়স ৫–১১</div>
+        <div class="card-title">প্রাথমিক বিদ্যালয় (Class 1–5)</div>
+        <div class="card-body">সরকারি প্রাথমিক বিদ্যালয়ে ভর্তি হও। মিড-ডে মিল, বিনামূল্যে বই, ইউনিফর্ম পাবে। বাংলা, ইংরেজি, অঙ্ক — এই তিনটা শক্ত করো। নিয়মিত হাজির থাকো।</div>
+        <div class="card-highlight">SC/ST শিক্ষার্থীরা বই, ইউনিফর্ম ও খাবার সম্পূর্ণ বিনামূল্যে পায়। স্কুলে সার্টিফিকেট করাও সব কাগজ।</div>
+        <div class="tags"><span class="tag tag-g">বিনামূল্যে</span><span class="tag tag-b">মিড-ডে মিল</span><span class="tag tag-y">সরকারি বই</span></div>
+      </div>
+    </div>
+
+    <div class="adv-item">
+      <div class="adv-dot-wrap"><div class="adv-dot amber-dot">✏️</div></div>
+      <div class="adv-card">
+        <div class="card-step">ধাপ ২ · বয়স ১১–১৪</div>
+        <div class="card-title">উচ্চ প্রাথমিক (Class 6–8)</div>
+        <div class="card-body">বিজ্ঞান, গণিত ও সামাজিক বিজ্ঞান মন দিয়ে পড়ো। লাইব্রেরি ব্যবহার করো। ভালো বন্ধু বেছে নাও। NTSE পরীক্ষার জন্য মানসিক প্রস্তুতি নাও।</div>
+        <div class="card-highlight">Kasturba Gandhi Balika Vidyalaya — মেয়েদের জন্য বিনামূল্যে আবাসিক স্কুল। SC/ST পরিবারের মেয়েরা অবশ্যই আবেদন করো।</div>
+        <div class="tags"><span class="tag tag-g">Pre-Matric Scholarship শুরু</span><span class="tag tag-b">NTSE প্রস্তুতি</span></div>
+      </div>
+    </div>
+
+    <div class="adv-item">
+      <div class="adv-dot-wrap"><div class="adv-dot fire-dot">🏫</div></div>
+      <div class="adv-card">
+        <div class="card-step">ধাপ ৩ · বয়স ১৪–১৬</div>
+        <div class="card-title">মাধ্যমিক (Class 9–10)</div>
+        <div class="card-body">মাধ্যমিক পরীক্ষায় ভালো নম্বর পাও। বিষয় বেছে নাও ভবিষ্যতের লক্ষ্য অনুযায়ী। বিজ্ঞান বা কম্পিউটার নিলে সুযোগ বেশি।</div>
+        <div class="card-highlight">Pre-Matric Scholarship: বার্ষিক ₹3,500 পর্যন্ত। National Scholarship Portal-এ আবেদন করো প্রতি বছর।</div>
+        <div class="tags"><span class="tag tag-g">₹3,500/বছর বৃত্তি</span><span class="tag tag-y">SC/ST কাটঅফ কম</span><span class="tag tag-b">কোচিং সুবিধা</span></div>
+      </div>
+    </div>
+
+    <div class="adv-item">
+      <div class="adv-dot-wrap"><div class="adv-dot amber-dot">🔥</div></div>
+      <div class="adv-card">
+        <div class="card-step">ধাপ ৪ · বয়স ১৬–১৮</div>
+        <div class="card-title">উচ্চ মাধ্যমিক / HS (Class 11–12)</div>
+        <div class="card-body">লক্ষ্য অনুযায়ী বিভাগ নাও। ডাক্তার → Science (Bio) | ইঞ্জিনিয়ার → Science (Math) | সরকারি চাকরি → যেকোনো বিভাগ। HS পরীক্ষায় মনোযোগ দাও।</div>
+        <div class="card-highlight">Post-Matric Scholarship শুরু হয় — মাসে মাসে টাকা পাঠায়। Eklavya Model Residential School-এ সুযোগ খোঁজো।</div>
+        <div class="tags"><span class="tag tag-g">Post-Matric Scholarship</span><span class="tag tag-r">JEE/NEET প্রস্তুতি</span><span class="tag tag-b">বিনামূল্যে কোচিং</span></div>
+      </div>
+    </div>
+
+    <div class="adv-item">
+      <div class="adv-dot-wrap"><div class="adv-dot cyan-dot">🎓</div></div>
+      <div class="adv-card">
+        <div class="card-step">ধাপ ৫ · বয়স ১৮–২২</div>
+        <div class="card-title">স্নাতক / Graduation (B.A / B.Sc / B.Tech)</div>
+        <div class="card-body">সরকারি কলেজ বা বিশ্ববিদ্যালয়ে ভর্তি হও। SC/ST কোটায় আসন সংরক্ষিত — এই সুযোগ নষ্ট করো না। পাশাপাশি ইংরেজি ও কম্পিউটার শেখো।</div>
+        <div class="card-highlight">Top-Class Education Scholarship — IIT, NIT, AIIMS-এ পড়লে সম্পূর্ণ ফি মেটায়। রাজ্য ওয়েলফেয়ার অফিসে হোস্টেল সুবিধার জন্য যোগাযোগ করো।</div>
+        <div class="tags"><span class="tag tag-g">সংরক্ষিত আসন</span><span class="tag tag-b">বিনামূল্যে হোস্টেল</span><span class="tag tag-y">Top-Class Scholarship</span></div>
+      </div>
+    </div>
+
+    <div class="adv-item">
+      <div class="adv-dot-wrap"><div class="adv-dot green-dot">📜</div></div>
+      <div class="adv-card">
+        <div class="card-step">ধাপ ৬ · বয়স ২২–২৪</div>
+        <div class="card-title">স্নাতকোত্তর / Masters (M.A / M.Sc / MBA)</div>
+        <div class="card-body">বিশেষ বিষয়ে দক্ষতা তৈরি করো। UGC NET পরীক্ষার জন্য প্রস্তুতি নাও। পাশাপাশি WBCS, SSC, Bank পরীক্ষাও দাও।</div>
+        <div class="card-highlight">JRF (Junior Research Fellowship) পাস করলে মাসে ₹31,000 পাবে — সম্পূর্ণ বিনামূল্যে PhD করতে পারবে!</div>
+        <div class="tags"><span class="tag tag-g">JRF = মাসে ₹31,000</span><span class="tag tag-b">বয়স ছাড় আছে</span><span class="tag tag-y">SC/ST বিশেষ কোটা</span></div>
+      </div>
+    </div>
+
+    <div class="adv-item">
+      <div class="adv-dot-wrap"><div class="adv-dot fire-dot">🔬</div></div>
+      <div class="adv-card">
+        <div class="card-step">ধাপ ৭ · বয়স ২৪–২৯ · সর্বোচ্চ লক্ষ্য</div>
+        <div class="card-title">PhD — Doctor of Philosophy 🏆</div>
+        <div class="card-body">বিশ্ববিদ্যালয়ে গবেষণা করো। JRF বা RGNF Fellowship নিয়ে PhD করলে কোনো খরচ নেই — উল্টো প্রতি মাসে টাকা পাবে। PhD শেষে Professor / Scientist / Top Officer হতে পারবে।</div>
+        <div class="card-highlight">Rajiv Gandhi National Fellowship (RGNF) — SC/ST PhD শিক্ষার্থীদের মাসে ₹31,000–₹35,000 দেয়। এটা সবচেয়ে বড় সুযোগ!</div>
+        <div class="tags"><span class="tag tag-g">RGNF ₹35,000/মাস</span><span class="tag tag-r">Professor হও</span><span class="tag tag-b">Scientist হও</span><span class="tag tag-y">সর্বোচ্চ সম্মান</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- COMPUTER -->
+<div id="computer" class="section">
+  <div class="sec-head">
+    <div class="sec-tag">ডিজিটাল দক্ষতা</div>
+    <div class="sec-title">কম্পিউটার <span>শিক্ষার পথ</span></div>
+    <div class="sec-desc">আজকের যুগে কম্পিউটার জানা মানে আরও বেশি সুযোগ। কখন শুরু করবে, কোথায় শিখবে।</div>
+  </div>
+
+  <div class="comp-grid">
+    <div class="comp-card">
+      <span class="comp-icon">🖥️</span>
+      <div class="comp-when">Class 6+ · বয়স ১২+</div>
+      <div class="comp-title">Basic Computer</div>
+      <div class="comp-desc">Typing, MS Word, MS Excel, Internet ব্যবহার। PMGDISHA প্রকল্পে বিনামূল্যে ভর্তি হও। নিকটবর্তী CSC Centre-এ যোগাযোগ করো।</div>
+      <div class="comp-price">✦ সম্পূর্ণ বিনামূল্যে (PMGDISHA)</div>
+    </div>
+
+    <div class="comp-card">
+      <span class="comp-icon">📋</span>
+      <div class="comp-when">Class 9–12 বা পরে</div>
+      <div class="comp-title">CCC / O-Level (NIELIT)</div>
+      <div class="comp-desc">সরকারি চাকরিতে এই সার্টিফিকেট দরকার। CCC = ৩ মাস, O-Level = ১ বছর। NIELIT.gov.in-এ অনলাইনে আবেদন করো।</div>
+      <div class="comp-price">✦ CCC: ₹590 | O-Level: ₹2,300 (SC/ST ছাড় আছে)</div>
+    </div>
+
+    <div class="comp-card">
+      <span class="comp-icon">🌐</span>
+      <div class="comp-when">Graduation চলাকালীন</div>
+      <div class="comp-title">SWAYAM / NPTEL Online</div>
+      <div class="comp-desc">IIT অধ্যাপকদের বিনামূল্যে কোর্স। Python, Data Science, Web Development শেখো। পরীক্ষা দিলে সার্টিফিকেটও পাবে।</div>
+      <div class="comp-price">✦ বিনামূল্যে | Exam fee: ₹1,000 মাত্র</div>
+    </div>
+
+    <div class="comp-card">
+      <span class="comp-icon">💻</span>
+      <div class="comp-when">যেকোনো সময়</div>
+      <div class="comp-title">YouTube / Google Free Courses</div>
+      <div class="comp-desc">Google Digital Garage, Coursera (Audit mode), Khan Academy — সব বিনামূল্যে। HTML, CSS, Python, Excel — এই ৪টা শিখলে চাকরি পাবেই।</div>
+      <div class="comp-price">✦ সম্পূর্ণ বিনামূল্যে</div>
+    </div>
+
+    <div class="comp-card">
+      <span class="comp-icon">🏢</span>
+      <div class="comp-when">পুরুলিয়া জেলায়</div>
+      <div class="comp-title">স্থানীয় কম্পিউটার সেন্টার</div>
+      <div class="comp-desc">SC/ST Welfare Dept-এর কম্পিউটার ট্রেনিং সেন্টার। ৩ মাস Basic থেকে ৬ মাস DCA Diploma। জেলা ওয়েলফেয়ার অফিসে খোঁজ নাও।</div>
+      <div class="comp-price">✦ ₹500–₹6,000 (SC/ST ছাড়ে আরও কম)</div>
+    </div>
+
+    <div class="comp-card">
+      <span class="comp-icon">🤖</span>
+      <div class="comp-when">Future Skill</div>
+      <div class="comp-title">AI / Prompt Engineering</div>
+      <div class="comp-desc">ChatGPT, Gemini, Claude ব্যবহার শেখো। AI দিয়ে কাজ করলে যেকোনো ক্ষেত্রে এগিয়ে থাকবে। এখনই শুরু করলে ভবিষ্যৎ উজ্জ্বল।</div>
+      <div class="comp-price">✦ বেশিরভাগ বিনামূল্যে</div>
+    </div>
+  </div>
+</div>
+
+<!-- BUDGET -->
+<div id="budget" class="section">
+  <div class="sec-head">
+    <div class="sec-tag">সম্পূর্ণ আর্থিক পরিকল্পনা</div>
+    <div class="sec-title">বাজেট <span>প্ল্যান</span></div>
+    <div class="sec-desc">Class 1 থেকে PhD পর্যন্ত একজন SC/ST শিক্ষার্থীর বৃত্তি বাদ দিয়ে আসল খরচ।</div>
+  </div>
+
+  <div class="budget-grid">
+    <div class="budget-row header">
+      <div>শিক্ষা স্তর</div>
+      <div>মোট খরচ</div>
+      <div>বৃত্তি / সুবিধা</div>
+      <div>আসল খরচ</div>
+    </div>
+    <div class="budget-row">
+      <div class="budget-stage">Class 1–5<small>সরকারি প্রাথমিক বিদ্যালয়</small></div>
+      <div class="budget-cost">প্রায় শূন্য</div>
+      <div class="budget-scholarship">বই, খাবার, ইউনিফর্ম বিনামূল্যে</div>
+      <div class="budget-actual">₹০ – ₹500</div>
+    </div>
+    <div class="budget-row">
+      <div class="budget-stage">Class 6–10<small>সরকারি উচ্চ বিদ্যালয়</small></div>
+      <div class="budget-cost">₹5,000–₹15,000</div>
+      <div class="budget-scholarship">Pre-Matric: ₹3,500/বছর</div>
+      <div class="budget-actual">₹0 – ₹5,000</div>
+    </div>
+    <div class="budget-row">
+      <div class="budget-stage">Class 11–12<small>সরকারি কলেজ</small></div>
+      <div class="budget-cost">₹8,000–₹20,000</div>
+      <div class="budget-scholarship">Post-Matric: ₹7,500/বছর</div>
+      <div class="budget-actual">₹0 – ₹5,000</div>
+    </div>
+    <div class="budget-row">
+      <div class="budget-stage">B.A / B.Sc<small>সরকারি বিশ্ববিদ্যালয়</small></div>
+      <div class="budget-cost">₹15,000–₹40,000</div>
+      <div class="budget-scholarship">PMS: ₹16,500/বছর + হোস্টেল</div>
+      <div class="budget-actual">₹0 – ₹10,000</div>
+    </div>
+    <div class="budget-row">
+      <div class="budget-stage">B.Tech / Engineering<small>সরকারি কলেজ</small></div>
+      <div class="budget-cost">₹40,000–₹80,000</div>
+      <div class="budget-scholarship">PMS + Top-Class (₹1.5L/বছর)</div>
+      <div class="budget-actual">₹5,000–₹20,000</div>
+    </div>
+    <div class="budget-row">
+      <div class="budget-stage">Masters<small>বিশ্ববিদ্যালয়</small></div>
+      <div class="budget-cost">₹10,000–₹30,000</div>
+      <div class="budget-scholarship">PMS + JRF পেলে ₹31,000/মাস</div>
+      <div class="budget-actual">₹0</div>
+    </div>
+    <div class="budget-row">
+      <div class="budget-stage">PhD<small>বিশ্ববিদ্যালয়</small></div>
+      <div class="budget-cost">শূন্য</div>
+      <div class="budget-scholarship">RGNF/JRF: ₹31,000–₹35,000/মাস</div>
+      <div class="budget-actual" style="color:var(--amber)">আয় হয়! ↑</div>
+    </div>
+    <div class="budget-row">
+      <div class="budget-stage">কম্পিউটার কোর্স<small>সারা জীবনে</small></div>
+      <div class="budget-cost">₹2,000–₹10,000</div>
+      <div class="budget-scholarship">PMGDISHA বিনামূল্যে</div>
+      <div class="budget-actual">₹500–₹3,000</div>
+    </div>
+  </div>
+
+  <div class="budget-total">
+    <div class="big">₹10,000 – ₹40,000</div>
+    <p>Class 1 থেকে PhD পর্যন্ত <strong>২০+ বছরে</strong> মোট আসল খরচ।<br>সব বৃত্তি ঠিকমতো নিলে এই পরিমাণে সম্পূর্ণ শিক্ষা সম্ভব।<br><small style="opacity:0.6">*সরকারি কলেজ ও সব বৃত্তি পেলে। বেসরকারি কলেজে বেশি হতে পারে।</small></p>
+  </div>
+</div>
+
+<!-- SCHOLARSHIP -->
+<div id="scholarship" class="section">
+  <div class="sec-head">
+    <div class="sec-tag">সরকারি সুবিধা</div>
+    <div class="sec-title">বৃত্তি ও <span>আর্থিক সহায়তা</span></div>
+    <div class="sec-desc">তোমার প্রাপ্য সুবিধা — একটাও মিস করো না। প্রতি বছর সময়মতো আবেদন করো।</div>
+  </div>
+
+  <div style="background:rgba(255,179,0,0.07);border:1px solid rgba(255,179,0,0.2);border-radius:14px;padding:16px 20px;margin-bottom:24px;font-size:13px;color:var(--amber);line-height:1.7;">
+    ⚠️ <strong>দ্রষ্টব্য:</strong> রাজ্য সরকারের প্রকল্পগুলো (যেমন Kanyashree, Jai Bangla, Aikyashree) সরকার পরিবর্তনের কারণে বর্তমানে উপলব্ধ নাও থাকতে পারে। নিচে শুধু কেন্দ্রীয় সরকারের নিশ্চিত বৃত্তিগুলো দেওয়া হল।
+  </div>
+
+  <div class="sch-grid">
+    <div class="sch-card central">
+      <div class="sch-icon">🏛️</div>
+      <div class="sch-title">কেন্দ্রীয় বৃত্তি (নিশ্চিত)</div>
+      <ul class="sch-list">
+        <li>Pre-Matric (Class 9–10): বার্ষিক ₹3,500 পর্যন্ত</li>
+        <li>Post-Matric (Class 11 → PhD): কোর্স ও কলেজ অনুযায়ী</li>
+        <li>Top-Class Education: IIT/NIT/AIIMS-এ সম্পূর্ণ ফি মেটায়</li>
+        <li>Rajiv Gandhi National Fellowship (RGNF): PhD-এ ₹35,000/মাস</li>
+        <li>JRF – UGC NET: ₹31,000/মাস + HRA ভাতা</li>
+        <li>CSIR JRF: বিজ্ঞান বিষয়ে PhD-এর জন্য</li>
+        <li>Dr. Ambedkar Foundation: মেধাবী SC/ST ছাত্রদের পুরস্কার</li>
+        <li>National Overseas Scholarship: বিদেশে পড়ার জন্য</li>
+      </ul>
+    </div>
+
+    <div class="sch-card apply">
+      <div class="sch-icon">📝</div>
+      <div class="sch-title">কোথায় আবেদন করবে</div>
+      <ul class="sch-list">
+        <li>scholarships.gov.in — কেন্দ্রীয় সব বৃত্তির একমাত্র পোর্টাল</li>
+        <li>ugcnetonline.in — JRF / NET পরীক্ষার আবেদন</li>
+        <li>rgnf.uoc.ac.in — PhD RGNF Fellowship</li>
+        <li>csirnet.nta.ac.in — CSIR JRF বিজ্ঞান বিষয়ে</li>
+        <li>nosmsje.gov.in — National Overseas Scholarship</li>
+        <li>nielit.gov.in — কম্পিউটার CCC / O-Level</li>
+        <li>swayam.gov.in — IIT-এর বিনামূল্যে কোর্স</li>
+        <li><strong>প্রয়োজনীয় কাগজ:</strong> জাতি শংসাপত্র + আধার + ব্যাংক পাসবুক + মার্কশিট</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- CAREER MODAL OVERLAY -->
+<div id="careerModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);overflow-y:auto;padding:20px;" onclick="if(event.target===this)closeModal()">
+  <div id="modalBox" style="max-width:700px;margin:40px auto;background:#13131E;border:1px solid rgba(255,179,0,0.2);border-radius:24px;overflow:hidden;position:relative;animation:modalIn 0.35s ease;">
+    <div id="modalHeader" style="padding:32px 32px 0;"></div>
+    <div id="modalBody" style="padding:24px 32px 36px;"></div>
+    <button onclick="closeModal()" style="position:absolute;top:16px;right:16px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;">✕</button>
+  </div>
+</div>
+
+<!-- CAREER -->
+<div id="career" class="section">
+  <div class="sec-head">
+    <div class="sec-tag">ভবিষ্যতের পথ</div>
+    <div class="sec-title">ক্যারিয়ার <span>সম্ভাবনা</span></div>
+    <div class="sec-desc">যেকোনো কার্ডে ক্লিক করো — সম্পূর্ণ রোডম্যাপ দেখতে পাবে।</div>
+  </div>
+
+  <div class="career-grid">
+    <div class="career-card" onclick="openCareer('mbbs')" style="cursor:pointer;">
+      <span class="career-emoji">👨‍⚕️</span>
+      <div class="career-name">ডাক্তার (MBBS)</div>
+      <div class="career-desc">NEET পরীক্ষা দাও। SC/ST কাটঅফ কম। Class 11 থেকে শুরু করতে হবে।</div>
+      <div class="career-tag">👆 ক্লিক করো বিস্তারিত দেখতে</div>
+    </div>
+    <div class="career-card" onclick="openCareer('engineer')" style="cursor:pointer;">
+      <span class="career-emoji">👨‍💻</span>
+      <div class="career-name">Software Engineer</div>
+      <div class="career-desc">JEE বা WBJEE দাও। SC/ST কোটায় IIT/NIT-এ ভর্তি হও।</div>
+      <div class="career-tag">👆 ক্লিক করো বিস্তারিত দেখতে</div>
+    </div>
+    <div class="career-card" onclick="openCareer('ias')" style="cursor:pointer;">
+      <span class="career-emoji">🏛️</span>
+      <div class="career-name">IAS / IPS / WBCS</div>
+      <div class="career-desc">Graduation পরে UPSC বা PSC দাও। সর্বোচ্চ সরকারি পদ।</div>
+      <div class="career-tag">👆 ক্লিক করো বিস্তারিত দেখতে</div>
+    </div>
+    <div class="career-card" onclick="openCareer('professor')" style="cursor:pointer;">
+      <span class="career-emoji">🏫</span>
+      <div class="career-name">অধ্যাপক</div>
+      <div class="career-desc">PhD + NET পাস করলে সরকারি কলেজে অধ্যাপক।</div>
+      <div class="career-tag">👆 ক্লিক করো বিস্তারিত দেখতে</div>
+    </div>
+    <div class="career-card" onclick="openCareer('lawyer')" style="cursor:pointer;">
+      <span class="career-emoji">⚖️</span>
+      <div class="career-name">আইনজীবী</div>
+      <div class="career-desc">Graduation পরে LLB করো। Bar Council-এ নথিভুক্ত হও।</div>
+      <div class="career-tag">👆 ক্লিক করো বিস্তারিত দেখতে</div>
+    </div>
+    <div class="career-card" onclick="openCareer('bank')" style="cursor:pointer;">
+      <span class="career-emoji">💼</span>
+      <div class="career-name">ব্যাংকিং / SSC</div>
+      <div class="career-desc">যেকোনো Graduation পরে IBPS/SBI/SSC দাও। আসন সংরক্ষিত।</div>
+      <div class="career-tag">👆 ক্লিক করো বিস্তারিত দেখতে</div>
+    </div>
+    <div class="career-card" onclick="openCareer('scientist')" style="cursor:pointer;">
+      <span class="career-emoji">🔬</span>
+      <div class="career-name">বিজ্ঞানী</div>
+      <div class="career-desc">PhD করে ISRO, DRDO, CSIR-এ চাকরি।</div>
+      <div class="career-tag">👆 ক্লিক করো বিস্তারিত দেখতে</div>
+    </div>
+    <div class="career-card" onclick="openCareer('ai')" style="cursor:pointer;">
+      <span class="career-emoji">🎨</span>
+      <div class="career-name">AI / Digital Creator</div>
+      <div class="career-desc">AI টুল শিখে নিজের ব্র্যান্ড গড়ো। ভবিষ্যতের সুযোগ।</div>
+      <div class="career-tag">👆 ক্লিক করো বিস্তারিত দেখতে</div>
+    </div>
+  </div>
+</div>
+
+<!-- MOTIVATION -->
+<div id="motivation" class="section">
+  <div class="sec-head">
+    <div class="sec-tag">তোমার জন্য</div>
+    <div class="sec-title">অনুপ্রেরণার <span>আলো</span></div>
+    <div class="sec-desc">যারা তোমার মতো পরিস্থিতি থেকে উঠে শীর্ষে পৌঁছেছেন।</div>
+  </div>
+
+  <div class="quote-hero">
+    <div class="quote-text">"শিক্ষাই একমাত্র অস্ত্র যা তোমার জীবন বদলে দিতে পারে।"</div>
+    <div class="quote-author">— ডক্টর ভীমরাও রামজি আম্বেদকর</div>
+  </div>
+
+  <div class="inspirers">
+    <div class="inspirer">
+      <span class="inspirer-icon">👨‍🎓</span>
+      <div class="inspirer-name">ডক্টর বি. আর. আম্বেদকর</div>
+      <div class="inspirer-desc">মহার (SC) পরিবারে জন্ম। সমাজের অসংখ্য বাধা পেরিয়ে Columbia ও London School of Economics থেকে PhD করেছেন। ভারতের সংবিধান রচয়িতা।</div>
+    </div>
+    <div class="inspirer">
+      <span class="inspirer-icon">🚀</span>
+      <div class="inspirer-name">ড. কে. সিভান (ISRO)</div>
+      <div class="inspirer-desc">তামিলনাড়ুর গরীব কৃষক পরিবারে জন্ম। কঠোর পরিশ্রমে ISRO-র চেয়ারম্যান হয়েছেন। Chandrayaan-2 পরিচালনা করেছেন।</div>
+    </div>
+    <div class="inspirer">
+      <span class="inspirer-icon">👩‍🔬</span>
+      <div class="inspirer-name">Tessy Thomas — মিসাইল উইমেন</div>
+      <div class="inspirer-desc">সাধারণ পরিবার থেকে DRDO-র শীর্ষ বিজ্ঞানী। ভারতের Agni মিসাইল প্রকল্পে নেতৃত্ব দিয়েছেন। প্রথম মহিলা মিসাইল বিশেষজ্ঞ।</div>
+    </div>
+  </div>
+
+  <div class="final-message">
+    <h2>তোমার জন্য বিশেষ বার্তা 🌟</h2>
+    <p>
+      তুমি যে পরিবারে জন্মেছো সেটা তোমার পরিচয়,<br>
+      কিন্তু সেটা <strong>তোমার সীমা নয়।</strong><br><br>
+      সরকার তোমার জন্য রাস্তা তৈরি করেছে —<br>
+      বৃত্তি, কোটা, বিনামূল্যে কোচিং, হোস্টেল।<br><br>
+      <strong>শুধু একটু সাহস নিয়ে এগিয়ে যাও।</strong><br>
+      কেউ গাইড না করলেও তুমি একা পারবে —<br>
+      লক্ষ লক্ষ SC/ST ছেলেমেয়ে পেরেছে।<br>
+      <strong>তুমিও পারবে।</strong>
+    </p>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <p>তথ্য সূত্র: National Scholarship Portal · UGC · NIELIT · OASIS Portal</p>
+  <p>Made with ❤️ for SC/ST students of Purulia & West Bengal</p>
+  <!-- WATERMARK -->
+  <div style="margin-top:20px;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(255,69,0,0.08),rgba(255,179,0,0.06));border:1px solid rgba(255,179,0,0.2);border-radius:50px;padding:10px 20px;">
+    <div style="width:32px;height:32px;background:linear-gradient(135deg,#FF4500,#FFB300);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;">🤖</div>
+    <div style="text-align:left;">
+      <div style="font-size:13px;font-weight:700;background:linear-gradient(135deg,#FF6B35,#FFB300);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:0.5px;">Bikash with AI</div>
+      <div style="font-size:10px;color:#8A8090;letter-spacing:0.5px;margin-top:1px;">bikaswithai.in</div>
+    </div>
+    <div style="width:1px;height:24px;background:rgba(255,255,255,0.1);margin:0 4px;"></div>
+    <a href="https://bikaswithai.in" style="font-size:11px;color:#FFB300;text-decoration:none;font-weight:600;letter-spacing:0.5px;">Visit ↗</a>
+  </div>
+</footer>
+
+<script>
+// PARTICLE CANVAS
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize(){
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+class Particle {
+  constructor(){this.reset();}
+  reset(){
+    this.x = Math.random()*W;
+    this.y = Math.random()*H;
+    this.size = Math.random()*1.5+0.3;
+    this.speed = Math.random()*0.4+0.1;
+    this.opacity = Math.random()*0.5+0.1;
+    this.color = Math.random()<0.5 ? `rgba(255,${Math.floor(Math.random()*100+100)},0,` : `rgba(255,${Math.floor(Math.random()*50+200)},${Math.floor(Math.random()*50)},`;
+    this.drift = (Math.random()-0.5)*0.3;
+  }
+  update(){
+    this.y -= this.speed;
+    this.x += this.drift;
+    this.opacity -= 0.001;
+    if(this.y < -10 || this.opacity <= 0) this.reset();
+  }
+  draw(){
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, this.opacity);
+    ctx.fillStyle = this.color + this.opacity + ')';
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+for(let i=0;i<80;i++) particles.push(new Particle());
+
+function animate(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{p.update();p.draw();});
+  requestAnimationFrame(animate);
+}
+animate();
+
+// CAREER DATA
+const careerData = {
+  mbbs: {
+    emoji: '👨‍⚕️',
+    title: 'ডাক্তার (MBBS → MD)',
+    color: '#FF6B6B',
+    tagline: 'মানুষের সেবা করো, সর্বোচ্চ সম্মান পাও',
+    steps: [
+      { phase: 'Class 11–12', icon: '📚', title: 'Science (Biology) নাও', body: 'Physics, Chemistry, Biology (PCB) — এই তিনটা বিষয় নাও। HS-এ কমপক্ষে ৫০% নম্বর লাগবে। SC/ST-তে কিছুটা ছাড় আছে।' },
+      { phase: 'NEET প্রস্তুতি', icon: '🎯', title: 'NEET পরীক্ষা (বয়স ১৭–১৮)', body: 'NTA (National Testing Agency) প্রতি বছর NEET নেয়। SC/ST কাটঅফ সাধারণত ৪০%। বিনামূল্যে NEET কোচিং: Eklavya Model School, SC/ST Welfare Dept কোচিং সেন্টার।', tip: 'NEET-এর জন্য NCERT Biology, Physics, Chemistry ভালো করে পড়ো। YouTube-এ Unacademy NEET বিনামূল্যে।' },
+      { phase: 'MBBS ভর্তি', icon: '🏥', title: 'সরকারি মেডিকেল কলেজ', body: 'SC/ST কোটায় আসন সংরক্ষিত (১৫% SC + ৭.৫% ST)। সরকারি মেডিকেলে ফি মাত্র ₹10,000–₹50,000/বছর। Post-Matric Scholarship দিয়ে এই ফিও মেটানো যায়।' },
+      { phase: 'MBBS (৫.৫ বছর)', icon: '🩺', title: 'MBBS পড়াশোনা', body: '৪.৫ বছর পড়াশোনা + ১ বছর Internship। বিষয়: Anatomy, Physiology, Biochemistry, Pathology, Medicine, Surgery, Obstetrics। Internship-এ মাসিক stipend পাবে।' },
+      { phase: 'MBBS পরে', icon: '🔬', title: 'MD / MS → Specialist হও', body: 'MBBS-এর পরে NEET PG দাও। MD (Doctor of Medicine) বা MS (Surgery) করো। SC/ST কোটায় আবার সুবিধা পাবে।', tip: 'MD শেষে সরকারি হাসপাতালে বেতন ₹1–2 লক্ষ/মাস।' },
+      { phase: 'ক্যারিয়ার', icon: '🌟', title: 'তোমার সামনে যে পথ', body: 'সরকারি হাসপাতালে ডাক্তার (WBHS বা Central), মেডিকেল কলেজে অধ্যাপক, নিজের চেম্বার / ক্লিনিক, বিদেশে USMLE দিয়ে আমেরিকায় চাকরি।' },
+    ],
+    sc_benefit: 'SC/ST-তে NEET কাটঅফ মাত্র ৪০%। সরকারি মেডিকেলে ১৫%+৭.৫% আসন সংরক্ষিত। RGNF বা Post-Matric Scholarship দিয়ে সম্পূর্ণ পড়াশোনা সম্ভব।',
+    total_time: '৮–১০ বছর (NEET থেকে MD পর্যন্ত)',
+    total_cost: '₹50,000–₹2,00,000 (বৃত্তি বাদে) — সরকারি কলেজে আরও কম'
+  },
+  engineer: {
+    emoji: '👨‍💻',
+    title: 'Software / Civil Engineer (B.Tech)',
+    color: '#4FC3F7',
+    tagline: 'প্রযুক্তি দিয়ে দেশ গড়ো',
+    steps: [
+      { phase: 'Class 11–12', icon: '📐', title: 'Science (Math) নাও', body: 'Physics, Chemistry, Mathematics (PCM) — এই তিনটা নাও। HS-এ কমপক্ষে ৫০% লাগবে। Computer Science নিলে আরও ভালো।' },
+      { phase: 'পরীক্ষা', icon: '🎯', title: 'JEE বা WBJEE দাও', body: 'JEE Main → NIT / IIIT-তে ভর্তি। JEE Advanced → IIT-তে ভর্তি। WBJEE → West Bengal-এর সরকারি Engineering কলেজে। SC/ST-তে কাটঅফ অনেক কম ও আসন সংরক্ষিত।', tip: 'JEE বিনামূল্যে কোচিং: Anand Kumar Super 30, Eklavya School। YouTube-এ Physics Wallah সম্পূর্ণ বিনামূল্যে।' },
+      { phase: 'B.Tech (৪ বছর)', icon: '💻', title: 'ইঞ্জিনিয়ারিং পড়াশোনা', body: 'Computer Science, Electronics, Mechanical, Civil — বিষয় বেছে নাও। IIT/NIT-এ পড়লে Top-Class Scholarship সম্পূর্ণ ফি মেটায়। বছরে ২–৩টি ইন্টার্নশিপ করো।' },
+      { phase: 'Placement', icon: '🏢', title: 'Campus Placement', body: 'IIT থেকে গড় বেতন ₹15–25 লক্ষ/বছর। NIT থেকে ₹8–15 লক্ষ/বছর। TCS, Infosys, Google, Amazon, Microsoft — সব বড় কোম্পানি আসে।' },
+      { phase: 'সরকারি', icon: '🏛️', title: 'সরকারি ইঞ্জিনিয়ার', body: 'GATE দিয়ে SAIL, NTPC, BHEL, রেলওয়ে-তে চাকরি। PSU (Public Sector Undertaking) বেতন ₹50,000–₹1,50,000/মাস।', tip: 'GATE-এ SC/ST-র জন্য বয়স ছাড় ও কম কাটঅফ।' },
+    ],
+    sc_benefit: 'IIT-তে SC ১৫% ও ST ৭.৫% আসন। JEE Advanced-এ SC কাটঅফ অনেক কম। Top-Class Scholarship দিয়ে IIT-র সম্পূর্ণ ফি বিনামূল্যে।',
+    total_time: '৪ বছর B.Tech + ইচ্ছামতো M.Tech',
+    total_cost: '₹0–₹40,000 (সরকারি কলেজ + বৃত্তি সহ)'
+  },
+  ias: {
+    emoji: '🏛️',
+    title: 'IAS / IPS / WBCS অফিসার',
+    color: '#FFB300',
+    tagline: 'দেশ ও সমাজের জন্য সর্বোচ্চ পদে',
+    steps: [
+      { phase: 'Graduation', icon: '🎓', title: 'যেকোনো বিষয়ে Graduation', body: 'IAS-এর জন্য যেকোনো বিষয়ে Graduation লাগে। History, Political Science, Sociology, Geography — এই বিষয়গুলো পরে কাজে আসে। CGPA ভালো রাখো।' },
+      { phase: 'প্রস্তুতি', icon: '📖', title: 'UPSC প্রস্তুতি (১–২ বছর)', body: 'তিনটি ধাপ: Prelims (MCQ) → Mains (লেখা) → Interview। সিলেবাস: History, Geography, Polity, Economy, Science, Current Affairs। SC/ST-র জন্য বিনামূল্যে কোচিং সেন্টার আছে।', tip: 'Delhi-র Jamia Millia Islamia, Coaching Centres দেয় বিনামূল্যে SC/ST কোচিং। Khan Academy, Vision IAS YouTube-এ বিনামূল্যে।' },
+      { phase: 'UPSC পরীক্ষা', icon: '✍️', title: 'UPSC CSE পরীক্ষা', body: 'SC-তে সর্বোচ্চ বয়স ৩৭ বছর (সাধারণে ৩২)। SC-তে attempt সংখ্যা সীমাহীন (সাধারণে ৬)। কাটঅফ স্কোরও কম থাকে।' },
+      { phase: 'WBCS (রাজ্য)', icon: '🌾', title: 'WBCS — West Bengal Civil Service', body: 'UPSC-র চেয়ে সহজ। WB PSC (Public Service Commission) পরীক্ষা নেয়। SDO, BDO, Circle Inspector, Deputy Magistrate — এই পদগুলো পাবে।', tip: 'WBCS-এ SC/ST কোটায় আসন ও কাটঅফ ছাড় আছে।' },
+      { phase: 'ক্যারিয়ার', icon: '🌟', title: 'IAS হলে কী পাবে', body: 'District Collector → Divisional Commissioner → Secretary → Chief Secretary। বেতন ₹56,100–₹2,50,000/মাস + বাড়ি + গাড়ি + নিরাপত্তা। সমাজের সর্বোচ্চ সম্মান।' },
+    ],
+    sc_benefit: 'SC-র বয়স সীমা ৩৭ বছর। Unlimited attempts। কাটঅফ সাধারণের চেয়ে কম। সরকারি বিনামূল্যে কোচিং পাওয়া যায়।',
+    total_time: 'Graduation (৩ বছর) + প্রস্তুতি (১–৩ বছর)',
+    total_cost: 'প্রায় বিনামূল্যে (SC/ST কোচিং সেন্টার + বৃত্তি)'
+  },
+  professor: {
+    emoji: '🏫',
+    title: 'কলেজ / বিশ্ববিদ্যালয় অধ্যাপক',
+    color: '#00E676',
+    tagline: 'জ্ঞান দিয়ে প্রজন্ম গড়ো',
+    steps: [
+      { phase: 'Graduation', icon: '📚', title: 'পছন্দের বিষয়ে B.A / B.Sc', body: 'যে বিষয়ে অধ্যাপক হতে চাও, সেই বিষয়ে Honours নাও। Physics, Chemistry, Math, Bengali, History, Economics — সব বিষয়েই অধ্যাপক দরকার।' },
+      { phase: 'Masters', icon: '🎓', title: 'M.A / M.Sc (স্নাতকোত্তর)', body: 'বিশ্ববিদ্যালয়ে Masters করো। SC/ST কোটায় আসন সংরক্ষিত। Post-Matric Scholarship পাবে। Masters-এ ভালো CGPA রাখো — NET-এ কাজে লাগবে।' },
+      { phase: 'NET পরীক্ষা', icon: '📋', title: 'UGC NET / SET দাও', body: 'UGC NET (National Eligibility Test) — কলেজ ও বিশ্ববিদ্যালয়ে অধ্যাপক হওয়ার যোগ্যতা। JRF পেলে মাসে ₹31,000 পাবে + PhD করতে পারবে বিনামূল্যে।', tip: 'SC/ST-র জন্য NET-এ বয়স ছাড় নেই কিন্তু পরীক্ষার ফি ছাড় আছে। বারবার দেওয়া যায়।' },
+      { phase: 'PhD', icon: '🔬', title: 'PhD করো (ঐচ্ছিক কিন্তু গুরুত্বপূর্ণ)', body: 'RGNF (Rajiv Gandhi National Fellowship) — SC/ST PhD ছাত্রদের ₹31,000–₹35,000/মাস দেয়। PhD শেষে Assistant Professor পদে সরাসরি আবেদন করতে পারবে।' },
+      { phase: 'নিয়োগ', icon: '🌟', title: 'অধ্যাপক পদে চাকরি', body: 'Assistant Professor শুরু বেতন ₹57,700/মাস (7th Pay + Grade Pay)। Associate Professor → Professor — পদোন্নতি হয়। SC/ST কোটায় সরকারি কলেজে আসন সংরক্ষিত।', tip: 'WB State Universities ও Central Universities উভয়েই আবেদন করো।' },
+    ],
+    sc_benefit: 'SC/ST-র জন্য RGNF Fellowship মাসে ₹35,000। সরকারি কলেজে নিয়োগে SC/ST কোটা। NET পরীক্ষার ফি ছাড়।',
+    total_time: 'B.A (৩) + M.A (২) + NET + PhD (৪–৫) = ১০–১২ বছর',
+    total_cost: 'প্রায় বিনামূল্যে — PhD-এ উল্টো ₹35,000/মাস আয়'
+  },
+  lawyer: {
+    emoji: '⚖️',
+    title: 'আইনজীবী (Advocate)',
+    color: '#CE93D8',
+    tagline: 'ন্যায়বিচার প্রতিষ্ঠা করো',
+    steps: [
+      { phase: 'Option ১', icon: '🎓', title: '5-Year Integrated LLB (Class 12 পরে)', body: 'HS পরেই 5-year BA LLB বা B.Com LLB করা যায়। CLAT বা WBJEE Law পরীক্ষা দাও। National Law Universities (NLU)-তে ভর্তি হও। SC/ST কোটায় আসন সংরক্ষিত।' },
+      { phase: 'Option ২', icon: '📚', title: '3-Year LLB (Graduation পরে)', body: 'যেকোনো বিষয়ে Graduation-এর পরে 3-year LLB করো। সরকারি Law College-এ ফি অনেক কম। Post-Matric Scholarship পাবে।', tip: 'Calcutta University, Jadavpur University-তে LLB করা যায়।' },
+      { phase: 'Enrollment', icon: '📋', title: 'Bar Council-এ নথিভুক্ত হও', body: 'LLB শেষে Bar Council of West Bengal-এ Enrollment করো। AIBE (All India Bar Examination) দাও। এরপর আইনজীবী হিসেবে প্র্যাকটিস শুরু করতে পারবে।' },
+      { phase: 'প্র্যাকটিস', icon: '⚖️', title: 'District Court → High Court', body: 'শুরুতে জেলা আদালতে প্র্যাকটিস করো। অভিজ্ঞতা হলে High Court বা Supreme Court-এ যাও। SC/ST অধিকার বিষয়ক মামলায় বিশেষজ্ঞ হলে অনেক চাহিদা।' },
+      { phase: 'সরকারি', icon: '🏛️', title: 'সরকারি আইনজীবী / জজ', body: 'WB Judicial Service পরীক্ষা দিয়ে Civil Judge হও। Public Prosecutor হও। Government Advocate হও। SC/ST কোটায় জুডিশিয়ারিতেও সংরক্ষণ আছে।', tip: 'জজ হলে বেতন ₹77,000–₹2,25,000/মাস।' },
+    ],
+    sc_benefit: 'NLU-তে SC/ST কোটায় আসন। LLB ফি-তে Post-Matric Scholarship। জুডিশিয়ারিতেও SC/ST সংরক্ষণ।',
+    total_time: '৫ বছর (Integrated) বা Graduation + ৩ বছর',
+    total_cost: '₹10,000–₹50,000 (সরকারি কলেজ + বৃত্তি সহ)'
+  },
+  bank: {
+    emoji: '💼',
+    title: 'ব্যাংকিং / SSC চাকরি',
+    color: '#FFB300',
+    tagline: 'স্থায়ী সরকারি চাকরি, নিশ্চিত ভবিষ্যৎ',
+    steps: [
+      { phase: 'Graduation', icon: '🎓', title: 'যেকোনো বিষয়ে Graduation', body: 'Bank ও SSC-র জন্য যেকোনো বিষয়ে Graduation লাগে। পাশাপাশি কম্পিউটার (CCC/O-Level) ও ইংরেজি শেখো।' },
+      { phase: 'ব্যাংক পরীক্ষা', icon: '🏦', title: 'IBPS / SBI পরীক্ষা', body: 'IBPS PO: Probationary Officer (বেতন ₹36,000–₹63,000)। IBPS Clerk: ₹19,900–₹47,000। SBI PO / Clerk: SBI আলাদা পরীক্ষা নেয়। SC/ST কোটায় আসন সংরক্ষিত ও কাটঅফ কম।', tip: 'Reasoning, Quantitative Aptitude, English — এই ৩টা ভালো করো। Testbook, Gradeup অ্যাপে বিনামূল্যে প্র্যাকটিস।' },
+      { phase: 'SSC পরীক্ষা', icon: '📋', title: 'SSC CGL / CHSL / MTS', body: 'SSC CGL: Group B & C সরকারি চাকরি (Income Tax, CBI, Audit)। SSC CHSL: Data Entry, LDC পদ। SC/ST-র জন্য বয়স ছাড় ৫ বছর। ফি মাত্র ₹0 (SC/ST বিনামূল্যে)।' },
+      { phase: 'RRB / রেলওয়ে', icon: '🚂', title: 'Railway Recruitment', body: 'RRB NTPC, RRB Group D — লক্ষ লক্ষ পদ। SC/ST-র জন্য ১৫%+৭.৫% সংরক্ষিত। পরীক্ষার ফি SC/ST-র জন্য বিনামূল্যে।', tip: 'রেলওয়েতে চাকরি পেলে বাড়ি, রেলে বিনামূল্যে ভ্রমণ, চিকিৎসা — সব পাবে।' },
+      { phase: 'সুবিধা', icon: '🌟', title: 'সরকারি চাকরির সুবিধা', body: 'নিশ্চিত বেতন + DA। পেনশন (পুরনো প্রকল্পে)। বাড়ি ভাড়া ভাতা (HRA)। চিকিৎসা ভাতা। ছুটি ও সরকারি ছুটি। চাকরির নিরাপত্তা।' },
+    ],
+    sc_benefit: 'ব্যাংক ও SSC উভয়ে SC/ST ফি বিনামূল্যে। ১৫%+৭.৫% আসন সংরক্ষিত। কাটঅফ স্কোর কম।',
+    total_time: 'Graduation (৩ বছর) + প্রস্তুতি (৬–১২ মাস)',
+    total_cost: 'পরীক্ষার ফি বিনামূল্যে (SC/ST)'
+  },
+  scientist: {
+    emoji: '🔬',
+    title: 'বিজ্ঞানী — ISRO / DRDO / CSIR',
+    color: '#00BCD4',
+    tagline: 'বিজ্ঞান দিয়ে ভারতকে এগিয়ে নিয়ে যাও',
+    steps: [
+      { phase: 'Class 11–12', icon: '📐', title: 'Science (Math + Biology/CS)', body: 'Physics, Chemistry, Math (PCM) নাও। বিজ্ঞানে ভালো ভিত্তি তৈরি করো। বিজ্ঞান অলিম্পিয়াডে অংশ নাও।' },
+      { phase: 'B.Sc / B.Tech', icon: '🎓', title: 'Physics / CS / Engineering', body: 'B.Sc Physics / Chemistry / Mathematics বা B.Tech করো। IIT বা NIT-এ SC/ST কোটায় ভর্তি হও। গবেষণায় আগ্রহ থাকলে B.Sc → M.Sc পথ নাও।' },
+      { phase: 'GATE / JAM', icon: '📋', title: 'GATE বা IIT JAM দাও', body: 'GATE: Engineering ব্যাকগ্রাউন্ড থেকে DRDO/ISRO-তে সরাসরি চাকরি বা M.Tech। IIT JAM: B.Sc থেকে IIT-তে M.Sc ভর্তি। SC/ST-তে বয়স ছাড় ও কম কাটঅফ।' },
+      { phase: 'PhD / গবেষণা', icon: '🔭', title: 'CSIR JRF / RGNF নিয়ে PhD', body: 'CSIR NET-JRF পাস করলে ₹31,000/মাস ফেলোশিপ। RGNF (SC/ST): ₹31,000–₹35,000/মাস। TIFR, IISER, IISc-তে PhD করো — দেশের সেরা সংস্থা।', tip: 'ISRO ICRB পরীক্ষা দাও — সরাসরি বিজ্ঞানী পদে নিয়োগ।' },
+      { phase: 'চাকরি', icon: '🚀', title: 'ISRO / DRDO / CSIR-এ বিজ্ঞানী', body: 'ISRO Scientist/Engineer বেতন: ₹56,100–₹1,77,500/মাস। DRDO: ₹56,100 থেকে শুরু। CSIR গবেষণাগারে Scientist: ₹56,100+। সাথে বাড়ি, গাড়ি, মেডিকেল সুবিধা।' },
+    ],
+    sc_benefit: 'CSIR JRF ও RGNF-এ SC/ST সংরক্ষণ। ISRO/DRDO নিয়োগে SC/ST কোটা। IIT-তে ভর্তিতে কম কাটঅফ।',
+    total_time: 'B.Sc (৩) + M.Sc (২) + PhD (৪–৫) = ১০–১২ বছর',
+    total_cost: 'PhD-এ বিনামূল্যে + ₹31,000–₹35,000/মাস আয়'
+  },
+  ai: {
+    emoji: '🤖',
+    title: 'AI / Digital Creator / Tech Freelancer',
+    color: '#FF6B35',
+    tagline: 'ভবিষ্যতের সবচেয়ে বড় সুযোগ — এখনই শুরু করো',
+    steps: [
+      { phase: 'শুরু এখনই', icon: '📱', title: 'মোবাইল দিয়েই শুরু করো', body: 'Smartphone থেকেই শেখা যায়। YouTube, ChatGPT, Canva, Gemini — সব বিনামূল্যে। কোনো ডিগ্রি লাগে না, দক্ষতাই যথেষ্ট।', tip: 'Bikash with AI-র মতো তুমিও নিজের ব্র্যান্ড তৈরি করতে পারো মোবাইল থেকেই!' },
+      { phase: 'টুল শেখো', icon: '🛠️', title: 'AI টুল শেখো (বিনামূল্যে)', body: 'ChatGPT / Gemini / Claude: লেখা, কোড, ছবি তৈরি। Canva: পোস্টার, ভিডিও থাম্বনেইল। CapCut: ভিডিও এডিটিং। Google AI Studio: AI ছবি ও ভিডিও। এই টুলগুলো দিয়েই আয় করা সম্ভব।' },
+      { phase: 'ডিজিটাল স্কিল', icon: '💻', title: 'Coding / Web শেখো', body: 'HTML, CSS, JavaScript: YouTube-এ বিনামূল্যে। Python: AI কাজের জন্য। SWAYAM/NPTEL-এ IIT-র কোর্স বিনামূল্যে। GitHub Pages-এ বিনামূল্যে ওয়েবসাইট।' },
+      { phase: 'Freelancing', icon: '💰', title: 'আয় শুরু করো', body: 'Fiverr, Upwork-এ কাজ পাও। Logo design, Content writing, Video editing, Web development। শুরুতে ₹500–₹2,000 প্রতি কাজে। অভিজ্ঞতা বাড়লে ₹10,000–₹50,000 প্রতি মাসে।', tip: 'Facebook Page / Instagram দিয়ে নিজের কাজ দেখাও। Reels বানাও — ভাইরাল হলে অনেক কাজ আসবে।' },
+      { phase: 'বড় স্বপ্ন', icon: '🌟', title: 'নিজের স্টার্টআপ / ব্র্যান্ড', body: 'নিজের AI টুল তৈরি করো। ডিজিটাল প্রোডাক্ট বেচো (Canva template, eBook, Course)। YouTube Channel খোলো। Tech Startup দাও। ভবিষ্যতে AI জানলে যেকোনো ক্ষেত্রে কাজ পাবে।' },
+    ],
+    sc_benefit: 'এই ক্ষেত্রে কোনো কোটা লাগে না — দক্ষতাই যথেষ্ট। সরকারের Digital India, Skill India প্রকল্পে বিনামূল্যে ট্রেনিং পাওয়া যায়।',
+    total_time: '৬ মাস – ২ বছরে দক্ষ হওয়া সম্ভব',
+    total_cost: 'প্রায় বিনামূল্যে — শুধু ইন্টারনেট লাগবে'
+  }
+};
+
+function openCareer(id) {
+  const d = careerData[id];
+  if (!d) return;
+  document.getElementById('modalHeader').innerHTML = `
+    <div style="font-size:52px;margin-bottom:12px;">${d.emoji}</div>
+    <div style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${d.color};margin-bottom:8px;">ক্যারিয়ার রোডম্যাপ</div>
+    <h2 style="font-size:clamp(20px,4vw,28px);font-family:'Tiro Bangla',serif;color:#F5F0E8;margin-bottom:8px;line-height:1.3;">${d.title}</h2>
+    <p style="font-size:14px;color:#8A8090;margin-bottom:20px;">${d.tagline}</p>
+    <div style="height:1px;background:rgba(255,255,255,0.07);margin-bottom:0;"></div>
+  `;
+  let stepsHTML = d.steps.map((s, i) => `
+    <div style="display:flex;gap:14px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.05);">
+      <div style="flex-shrink:0;width:44px;height:44px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;">${s.icon}</div>
+      <div style="flex:1;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:${d.color};margin-bottom:4px;">${s.phase}</div>
+        <div style="font-size:15px;font-weight:700;color:#F5F0E8;margin-bottom:6px;">${s.title}</div>
+        <div style="font-size:13px;color:#8A8090;line-height:1.8;">${s.body}</div>
+        ${s.tip ? `<div style="margin-top:10px;background:rgba(255,179,0,0.07);border-left:3px solid #FFB300;border-radius:0 8px 8px 0;padding:8px 12px;font-size:12px;color:#FFB300;line-height:1.6;">💡 ${s.tip}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('modalBody').innerHTML = `
+    <div style="padding-top:20px;">${stepsHTML}</div>
+    <div style="background:rgba(0,230,118,0.06);border:1px solid rgba(0,230,118,0.2);border-radius:14px;padding:18px;margin-bottom:14px;">
+      <div style="font-size:12px;font-weight:700;color:#00E676;letter-spacing:1px;margin-bottom:8px;">🎯 SC/ST বিশেষ সুবিধা</div>
+      <p style="font-size:13px;color:#ccc;line-height:1.8;">${d.sc_benefit}</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:14px;">
+        <div style="font-size:11px;color:#8A8090;margin-bottom:4px;">⏱ মোট সময়</div>
+        <div style="font-size:13px;font-weight:600;color:#F5F0E8;">${d.total_time}</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:14px;">
+        <div style="font-size:11px;color:#8A8090;margin-bottom:4px;">💰 আসল খরচ</div>
+        <div style="font-size:13px;font-weight:600;color:#00E676;">${d.total_cost}</div>
+      </div>
+    </div>
+  `;
+  document.getElementById('careerModal').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('careerModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+// TAB SWITCH
+function show(id, btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: document.querySelector('nav.main-nav').offsetTop - 10, behavior:'smooth'});
+  setTimeout(()=>{
+    document.querySelectorAll('#'+id+' .adv-item').forEach((el,i)=>{
+      el.style.transitionDelay = (i*0.08)+'s';
+      el.classList.add('visible');
+    });
+  }, 50);
+}
+
+// INTERSECTION OBSERVER for timeline
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+}, {threshold:0.15});
+
+document.querySelectorAll('.adv-item').forEach(el=>observer.observe(el));
+
+// Init first section items
+setTimeout(()=>{
+  document.querySelectorAll('#roadmap .adv-item').forEach((el,i)=>{
+    setTimeout(()=>el.classList.add('visible'), i*120);
+  });
+}, 300);
+
+// ── SEARCH ──────────────────────────────────────────
+const searchIndex = [
+  { tab:'roadmap',  title:'প্রাথমিক বিদ্যালয় (Class 1–5)',     keywords:'primary school class 1 5 প্রাথমিক mid day meal বই ইউনিফর্ম বিনামূল্যে', desc:'বিনামূল্যে বই, ইউনিফর্ম ও খাবার পাবে।' },
+  { tab:'roadmap',  title:'মাধ্যমিক (Class 9–10)',               keywords:'madhyamik class 9 10 মাধ্যমিক পরীক্ষা pre matric scholarship 3500', desc:'Pre-Matric Scholarship: বার্ষিক ₹3,500 পর্যন্ত।' },
+  { tab:'roadmap',  title:'উচ্চ মাধ্যমিক / HS (Class 11–12)',   keywords:'hs higher secondary class 11 12 neet jee post matric উচ্চ মাধ্যমিক', desc:'Post-Matric Scholarship শুরু। NEET/JEE প্রস্তুতি।' },
+  { tab:'roadmap',  title:'স্নাতক (Graduation)',                  keywords:'graduation ba bsc btech college university স্নাতক কোটা reserved seat', desc:'SC/ST কোটায় আসন সংরক্ষিত। Post-Matric Scholarship পাবে।' },
+  { tab:'roadmap',  title:'স্নাতকোত্তর (Masters)',               keywords:'masters ma msc mba net jrf 31000 ugc স্নাতকোত্তর', desc:'JRF পেলে মাসে ₹31,000 — বিনামূল্যে PhD।' },
+  { tab:'roadmap',  title:'PhD',                                  keywords:'phd doctor philosophy rgnf 35000 fellowship গবেষণা বিশ্ববিদ্যালয়', desc:'RGNF Fellowship: মাসে ₹31,000–₹35,000।' },
+  { tab:'computer', title:'Basic Computer (PMGDISHA)',            keywords:'computer basic pmgdisha free বিনামূল্যে typing word excel csc', desc:'সম্পূর্ণ বিনামূল্যে। নিকটবর্তী CSC Centre-এ যোগাযোগ করো।' },
+  { tab:'computer', title:'CCC / O-Level (NIELIT)',               keywords:'ccc o level nielit certificate সার্টিফিকেট govt job সরকারি চাকরি', desc:'CCC: ₹590। O-Level: ₹2,300। SC/ST ছাড় আছে।' },
+  { tab:'computer', title:'SWAYAM / NPTEL Online',               keywords:'swayam nptel iit free online course python data science web', desc:'IIT অধ্যাপকদের বিনামূল্যে কোর্স। Exam fee মাত্র ₹1,000।' },
+  { tab:'computer', title:'AI / Prompt Engineering',             keywords:'ai artificial intelligence chatgpt gemini claude prompt engineering future', desc:'ChatGPT, Gemini, Claude শিখলে ভবিষ্যৎ উজ্জ্বল।' },
+  { tab:'budget',   title:'সম্পূর্ণ বাজেট — Class 1 থেকে PhD', keywords:'budget খরচ cost scholarship বৃত্তি total 10000 40000 phd free', desc:'সব বৃত্তি নিলে মোট খরচ ₹10,000–₹40,000 মাত্র।' },
+  { tab:'scholarship', title:'Pre-Matric Scholarship',           keywords:'pre matric scholarship 3500 class 9 10 central government কেন্দ্রীয়', desc:'Class 9–10: বার্ষিক ₹3,500 পর্যন্ত।' },
+  { tab:'scholarship', title:'Post-Matric Scholarship',          keywords:'post matric scholarship 11 phd central government কেন্দ্রীয় বৃত্তি', desc:'Class 11 থেকে PhD পর্যন্ত। scholarships.gov.in-এ আবেদন।' },
+  { tab:'scholarship', title:'Rajiv Gandhi National Fellowship', keywords:'rgnf rajiv gandhi national fellowship phd 31000 35000 sc st', desc:'PhD-এ মাসে ₹31,000–₹35,000। rgnf.uoc.ac.in।' },
+  { tab:'scholarship', title:'JRF — UGC NET',                   keywords:'jrf net ugc junior research fellowship 31000 masters phd', desc:'JRF পাস করলে ₹31,000/মাস + HRA।' },
+  { tab:'scholarship', title:'Top-Class Education Scholarship',  keywords:'top class iit nit aiims fee full scholarship premier institution', desc:'IIT, NIT, AIIMS-এ পড়লে সম্পূর্ণ ফি মেটায়।' },
+  { tab:'scholarship', title:'কোথায় আবেদন করবে',               keywords:'apply portal scholarships.gov.in oasis ugc rgnf csir আবেদন', desc:'scholarships.gov.in — সব কেন্দ্রীয় বৃত্তির একমাত্র পোর্টাল।' },
+  { tab:'career',   title:'ডাক্তার (MBBS)',                      keywords:'mbbs doctor neet medical college class 11 biology pcb ডাক্তার', desc:'NEET দাও। SC/ST কাটঅফ ৪০%। ক্লিক করে বিস্তারিত দেখো।', action:()=>{ show('career', document.querySelector('.nav-btn:nth-child(5)')); setTimeout(()=>openCareer('mbbs'),300); } },
+  { tab:'career',   title:'Software / Civil Engineer (B.Tech)',  keywords:'engineer jee wbjee btech iit nit software civil mechanical engineering', desc:'JEE/WBJEE দাও। SC/ST কোটায় IIT/NIT-এ ভর্তি।', action:()=>{ show('career', document.querySelector('.nav-btn:nth-child(5)')); setTimeout(()=>openCareer('engineer'),300); } },
+  { tab:'career',   title:'IAS / IPS / WBCS',                   keywords:'ias ips wbcs upsc psc civil service district collector ias ips officer', desc:'Graduation পরে UPSC বা PSC। SC বয়স সীমা ৩৭।', action:()=>{ show('career', document.querySelector('.nav-btn:nth-child(5)')); setTimeout(()=>openCareer('ias'),300); } },
+  { tab:'career',   title:'অধ্যাপক / Professor',                keywords:'professor teacher net phd college university অধ্যাপক lecturer', desc:'NET + PhD করো। RGNF-এ ₹35,000/মাস।', action:()=>{ show('career', document.querySelector('.nav-btn:nth-child(5)')); setTimeout(()=>openCareer('professor'),300); } },
+  { tab:'career',   title:'আইনজীবী (Advocate)',                 keywords:'lawyer advocate llb clat nlu court আইনজীবী judge judicial', desc:'CLAT বা Graduation পরে LLB। SC/ST কোটা আছে।', action:()=>{ show('career', document.querySelector('.nav-btn:nth-child(5)')); setTimeout(()=>openCareer('lawyer'),300); } },
+  { tab:'career',   title:'ব্যাংকিং / SSC চাকরি',              keywords:'bank banking ibps sbi ssc railway rrb govt job সরকারি চাকরি clerk po', desc:'যেকোনো Graduation পরে। পরীক্ষার ফি বিনামূল্যে।', action:()=>{ show('career', document.querySelector('.nav-btn:nth-child(5)')); setTimeout(()=>openCareer('bank'),300); } },
+  { tab:'career',   title:'বিজ্ঞানী — ISRO / DRDO',            keywords:'scientist isro drdo csir physics chemistry research phd gate jam বিজ্ঞানী', desc:'PhD করে ISRO/DRDO-তে বিজ্ঞানী হও।', action:()=>{ show('career', document.querySelector('.nav-btn:nth-child(5)')); setTimeout(()=>openCareer('scientist'),300); } },
+  { tab:'career',   title:'AI / Digital Creator',               keywords:'ai creator freelance youtube canva chatgpt digital mobile brand startup', desc:'মোবাইল থেকেই শুরু করা যায়। ভবিষ্যতের সেরা সুযোগ।', action:()=>{ show('career', document.querySelector('.nav-btn:nth-child(5)')); setTimeout(()=>openCareer('ai'),300); } },
+];
+
+function openSearch(){
+  document.getElementById('searchOverlay').style.display='block';
+  document.body.style.overflow='hidden';
+  setTimeout(()=>document.getElementById('searchInput').focus(),100);
+  renderSearchResults(searchIndex);
+}
+
+function closeSearch(){
+  document.getElementById('searchOverlay').style.display='none';
+  document.body.style.overflow='';
+  document.getElementById('searchInput').value='';
+}
+
+function doSearch(q){
+  const term = q.trim().toLowerCase();
+  if(!term){ renderSearchResults(searchIndex); return; }
+  const hits = searchIndex.filter(item =>
+    item.title.toLowerCase().includes(term) ||
+    item.keywords.toLowerCase().includes(term) ||
+    item.desc.toLowerCase().includes(term)
+  );
+  renderSearchResults(hits, term);
+}
+
+function renderSearchResults(items, term=''){
+  const el = document.getElementById('searchResults');
+  const empty = document.getElementById('searchEmpty');
+  const hint = document.getElementById('searchHint');
+  if(!items.length){
+    el.innerHTML=''; empty.style.display='block'; hint.style.display='none'; return;
+  }
+  empty.style.display='none'; hint.style.display = term ? 'none' : 'block';
+  const tabLabels = {roadmap:'📚 রোডম্যাপ', computer:'💻 কম্পিউটার', budget:'💰 বাজেট', scholarship:'🎓 বৃত্তি', career:'🚀 ক্যারিয়ার', motivation:'💪 অনুপ্রেরণা'};
+  el.innerHTML = items.map((item,i)=>`
+    <div onclick="selectResult(${i},'${item.tab}')" style="display:flex;align-items:flex-start;gap:12px;padding:12px 12px;border-radius:12px;cursor:pointer;transition:background 0.15s;" onmouseover="this.style.background='rgba(255,179,0,0.07)'" onmouseout="this.style.background='transparent'">
+      <div style="flex-shrink:0;margin-top:2px;font-size:11px;font-weight:700;color:#FFB300;background:rgba(255,179,0,0.1);border:1px solid rgba(255,179,0,0.2);border-radius:6px;padding:3px 7px;white-space:nowrap;">${tabLabels[item.tab]||item.tab}</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:14px;font-weight:700;color:#F5F0E8;margin-bottom:3px;">${item.title}</div>
+        <div style="font-size:12px;color:#8A8090;line-height:1.5;">${item.desc}</div>
+      </div>
+      <span style="flex-shrink:0;color:#555;font-size:14px;">›</span>
+    </div>
+  `).join('');
+  // store items globally for click handler
+  window._searchItems = items;
+}
+
+function selectResult(i, tab){
+  const item = window._searchItems[i];
+  closeSearch();
+  if(item.action){ item.action(); return; }
+  // go to the right tab
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const tabOrder = ['roadmap','computer','budget','scholarship','career','motivation'];
+  const idx = tabOrder.indexOf(tab);
+  if(idx >= 0) show(tab, navBtns[idx]);
+}
+
+document.addEventListener('keydown', e=>{
+  if((e.ctrlKey||e.metaKey) && e.key==='k'){ e.preventDefault(); openSearch(); }
+});
+
+// ── THEME TOGGLE ──────────────────────────────────
+function toggleTheme(){
+  const isLight = document.body.classList.toggle('light');
+  document.getElementById('themeBtn').textContent = isLight ? '☀️' : '🌙';
+  localStorage.setItem('bikash-theme', isLight ? 'light' : 'dark');
+}
+// restore saved theme
+if(localStorage.getItem('bikash-theme')==='light'){
+  document.body.classList.add('light');
+  document.getElementById('themeBtn').textContent='☀️';
+}
+</script>
+</body>
+</html>
